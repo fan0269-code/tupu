@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      :root {
+        --bg: #e9eeea; --ink: #14211b; --muted: #66776d;
+        --accent: #c34a27; --pine: #1d5b47; --pine-soft: #dcebe3;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      body { width: 1200px; height: 630px; background: var(--bg); font-family: "Noto Serif SC", serif;
+        display: flex; flex-direction: column; justify-content: center; padding: 80px; }
+      .eyebrow { font-family: monospace; font-size: 20px; letter-spacing: .2em; color: var(--pine); margin-bottom: 24px; }
+      h1 { font-size: 64px; font-weight: 900; line-height: 1.25; color: var(--ink); max-width: 16em; }
+      .sub { margin-top: 28px; font-size: 26px; color: var(--muted); font-family: "Noto Sans SC", sans-serif; }
+      .mark { position: absolute; right: 80px; top: 80px; font-size: 22px; color: var(--accent); font-family: monospace; letter-spacing: .1em; }
+    </style>
+  </head>
+  <body>
+    <span class="mark">途谱 · TUPU</span>
+    <p class="eyebrow" id="eyebrow">LEARNING ROUTE</p>
+    <h1 id="title">输入一句想法，走成一条路</h1>
+    <p class="sub" id="sub">5 个阶段 · 按周排期 · 可随反馈调整</p>
+    <script>
+      const params = new URLSearchParams(location.search);
+      if (params.get('title')) document.getElementById('title').textContent = params.get('title');
+      if (params.get('sub')) document.getElementById('sub').textContent = params.get('sub');
+      if (params.get('eyebrow')) document.getElementById('eyebrow').textContent = params.get('eyebrow');
+    </script>
+  </body>
+</html>
