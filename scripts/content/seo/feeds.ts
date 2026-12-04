@@ -2,7 +2,7 @@ import { BRAND, SITE_FAQ } from '../../../content/site.config';
 import { DOMAIN_CONTENT } from '../../../content/domains';
 import { GUIDES } from '../pages/guides';
 import { DEEP_DOMAIN_KEYS, type PageEntry } from '../pages/registry';
-import { absoluteUrl } from './meta';
+import { absoluteUrl, href } from './meta';
 
 export function sitemapXml(pages: PageEntry[]): string {
   const today = new Date().toISOString().slice(0, 10);
