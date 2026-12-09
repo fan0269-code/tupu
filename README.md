@@ -16,7 +16,7 @@ npm run typecheck    # TypeScript 检查
 npm run test         # Vitest 单测
 ```
 
-前后端均无服务：路线、进度与复盘保存在浏览器 localStorage；AI 为可选的浏览器直连，不配置时规则引擎完整可用。
+前后端均无服务：路线、进度与复盘以浏览器 IndexedDB（Dexie）为主存储，localStorage 只保留启动快照；AI 为可选的浏览器直连，不配置时规则引擎完整可用。
 
 ## 内容站（SEO / 营销）
 
@@ -26,7 +26,7 @@ npm run test         # Vitest 单测
 dist/
   index.html            SPA 应用（首页）
   routes/               领域索引 + 10 个领域落地页 + 28 个子领域场景页（含 HowTo/FAQ JSON-LD）
-  guides/               方法论文章索引 + 6 篇文章（含 Article JSON-LD）
+  guides/               方法论文章索引 + 15 篇文章（含 Article JSON-LD）
   templates/            路线模板库（一键预填生成）
   faq/  about/          产品价值页
   sitemap.xml robots.txt llms.txt llms-full.txt 404.html

@@ -405,6 +405,7 @@ button:disabled { opacity: .55; cursor: not-allowed; transform: none !important;
 .review-adjust { margin-top: 15px; padding: 0; border: 0; }
 .review-adjust legend { margin-bottom: 8px; }
 .review-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 15px; padding-top: 13px; border-top: 1px solid var(--line); }
+.review-action-buttons { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .review-task-list { display: grid; gap: 4px; }
 .review-task { display: grid; grid-template-columns: 14px minmax(0, 1fr); gap: 6px; font-size: 9.5px; line-height: 1.5; color: var(--muted); }
 .review-task-mark { font-family: var(--mono); font-size: 8px; color: var(--faint); }

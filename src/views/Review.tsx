@@ -3,6 +3,7 @@ import { useStore } from '../state/store';
 import { currentWeekTasks, planMetrics, planStatusCopy } from '../domain/plan';
 import { formatMinutes } from '../domain/feedback';
 import { formatCN } from '../lib/date';
+import { downloadReviewCalendar } from '../lib/reviewCalendar';
 import { Icon } from '../components/Icon';
 import { Heatmap } from '../components/Heatmap';
 
@@ -138,20 +139,29 @@ export function Review() {
 
           <div className="review-actions">
             <span className="assess-hint">{saved ? '已保存，可以继续修改后再保存。' : '保存后会生成一条修订记录，可撤销一次。'}</span>
-            <button
-              className="btn btn-primary"
-              type="button"
-              onClick={() => {
-                if (adjustment === 'goal') {
-                  openDialog({ type: 'goal' });
-                  return;
-                }
-                submitReview({ blockers, win, actualMinutes: Math.max(0, Number(minutesValue) || 0), adjustment });
-                setSaved(true);
-              }}
-            >
-              保存本周复盘 <span className="arrow" aria-hidden="true">↗</span>
-            </button>
+            <div className="review-action-buttons">
+              <button
+                className="btn btn-ghost"
+                type="button"
+                onClick={() => downloadReviewCalendar(plan.headline)}
+              >
+                <Icon name="calendar" size={14} /> 导出日历提醒
+              </button>
+              <button
+                className="btn btn-primary"
+                type="button"
+                onClick={() => {
+                  if (adjustment === 'goal') {
+                    openDialog({ type: 'goal' });
+                    return;
+                  }
+                  submitReview({ blockers, win, actualMinutes: Math.max(0, Number(minutesValue) || 0), adjustment });
+                  setSaved(true);
+                }}
+              >
+                保存本周复盘 <span className="arrow" aria-hidden="true">↗</span>
+              </button>
+            </div>
           </div>
         </section>
 
