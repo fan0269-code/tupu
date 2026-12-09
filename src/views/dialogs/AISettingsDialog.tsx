@@ -117,7 +117,7 @@ export function AISettingsDialog() {
 
       <div className="ai-warning">
         <strong>直连风险</strong>
-        <span>浏览器会直接把“原始想法 + 规则判读 + 可选方向枚举”发送到你填写的端点，不发送任务进度、笔记或复盘。该端点及其 CORS 配置由你负责；公开电脑上请勿记住密钥。</span>
+        <span>判读请求会把原始想法、规则判读和领域列表发到你填写的端点。优化路线还会发送阶段和任务的标题、时长、状态、验收标准。笔记和复盘正文不会发送。密钥只出现在发往该端点的 Authorization 头里，不进请求正文；勾选记住后明文存在 localStorage。该端点及其 CORS 配置由你负责；公开电脑上请勿记住密钥。</span>
       </div>
 
       <button className="mini-link" type="button" onClick={() => setAdvanced((value) => !value)}>{advanced ? '收起高级设置' : '高级设置（超时 / 温度）'}</button>

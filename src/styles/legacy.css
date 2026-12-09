@@ -1647,7 +1647,7 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
   .brand-sub { font-size: 7.5px; }
   .local-chip { padding: 4px 8px; font-size: 8px; }
   .local-chip .long { display: none; }
-  .top-link { font-size: 11px; padding-inline: 5px; }
+  .top-link { min-width: 44px; min-height: 44px; padding: 0; display: inline-flex; align-items: center; justify-content: center; }
   .landing { padding-top: 32px; }
   .hero-title { margin-top: 18px; font-size: clamp(46px, 13vw, 65px); line-height: 1.1; }
   .route-accent { white-space: normal; }
@@ -1656,6 +1656,7 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
   .idea-input { min-height: 112px; font-size: 21px; }
   .idea-controls { align-items: stretch; }
   .weekly-control { width: 100%; justify-content: space-between; }
+  .segmented label { min-width: 44px; min-height: 44px; padding: 10px 12px; text-align: center; }
   .submit-idea { width: 100%; }
   .specimen { padding: 18px 16px 16px; transform: none; }
   .hero-side:hover .specimen { transform: none; }

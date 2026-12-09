@@ -136,10 +136,11 @@ export function applyFeedback(plan: Plan, kind: FeedbackKind, note = '', taskId?
       if (chosen && splitTask(next, chosen)) {
         title = '降低单步难度';
         detail = detail || '把最大的任务拆成两步，先完成更小的一步。';
+      } else if (chosen) {
+        title = '任务已经够小';
+        detail = detail || '当前任务不足 1.2 小时，拆开不会更轻，所以没有追加任务。';
       } else {
-        addChallenge(next, next.stages.findIndex((stage) => stage.tasks.some((task) => task.status === 'todo')));
-        title = '增加补强任务';
-        detail = detail || '在当前阶段加入一个补强任务，先补齐卡点。';
+        return null;
       }
       break;
     }
@@ -211,26 +212,54 @@ export function changeGoal(
   const rebuilt = buildPlan(analysis, { startDate: plan.startDate, createdAt: plan.createdAt });
   if (!rebuilt) return null;
 
-  const doneByOrigin = new Map<string, Task>();
-  const doneByTitle = new Map<string, Task>();
+  const byOrigin = new Map<string, Task>();
+  const byTitle = new Map<string, Task>();
+  const titleOwners = new Map<string, number>();
+  const rank = (task: Task) => (task.status === 'done' ? 2 : task.status === 'skipped' ? 1 : 0);
+  const remember = (map: Map<string, Task>, key: string, task: Task) => {
+    const existing = map.get(key);
+    if (!existing || rank(task) >= rank(existing)) map.set(key, task);
+  };
   plan.stages.forEach((stage) => {
     stage.tasks.forEach((task) => {
-      if (task.status === 'done') {
-        doneByOrigin.set(task.originKey, task);
-        doneByTitle.set(normalizeTitle(task.title), task);
+      remember(byOrigin, task.originKey, task);
+      const titleKey = normalizeTitle(task.title);
+      remember(byTitle, titleKey, task);
+      titleOwners.set(titleKey, (titleOwners.get(titleKey) || 0) + 1);
+    });
+  });
+  const carried = new Set<Task>();
+  rebuilt.stages.forEach((stage) => {
+    stage.tasks.forEach((task) => {
+      const titleKey = normalizeTitle(task.title);
+      const fromOrigin = byOrigin.get(task.originKey);
+      const titled = byTitle.get(titleKey);
+      // 完成和跳过只按 originKey 迁移。拆分会换掉 originKey，标题回退不能把
+      // 已完成或已跳过的状态安到重建出来的另一条任务上。
+      const fromTitle = !fromOrigin && titled && titled.status === 'todo' && titleOwners.get(titleKey) === 1 ? titled : undefined;
+      const previous = fromOrigin || fromTitle;
+      if (!previous || carried.has(previous)) return;
+      carried.add(previous);
+      task.actualMinutes = previous.actualMinutes;
+      task.actualSource = previous.actualSource;
+      task.notes = previous.notes;
+      if (!fromOrigin) return;
+      if (previous.status === 'done') {
+        task.status = 'done';
+        task.doneAt = previous.doneAt;
+        if (previous.skippedAt) task.skippedAt = previous.skippedAt;
+      } else if (previous.status === 'skipped') {
+        task.status = 'skipped';
+        task.skippedAt = previous.skippedAt;
       }
     });
   });
-  rebuilt.stages.forEach((stage) => {
+  plan.stages.forEach((stage) => {
     stage.tasks.forEach((task) => {
-      const previous = doneByOrigin.get(task.originKey) || doneByTitle.get(normalizeTitle(task.title));
-      if (previous) {
-        task.status = 'done';
-        task.doneAt = previous.doneAt;
-        task.actualMinutes = previous.actualMinutes;
-        task.actualSource = previous.actualSource;
-        task.notes = previous.notes;
-      }
+      if (task.addedBy !== 'user' || carried.has(task)) return;
+      const home = rebuilt.stages.find((item) => item.title === stage.title) || rebuilt.stages[rebuilt.stages.length - 1];
+      if (!home) return;
+      home.tasks.push(structuredClone(task));
     });
   });
   rebuilt.assessments = { ...plan.assessments };
@@ -322,7 +351,16 @@ export function recordWeekReview(
     next.weeklyHours = Math.min(40, next.weeklyHours + 1);
     detail += ` 下周投入上调到 ${next.weeklyHours} 小时。`;
   } else if (input.adjustment === 'rebalance') {
-    detail += ' 下周按当前任务优先级重新分配。';
+    next.stages.forEach((stage) => {
+      const todos = stage.tasks.filter((task) => task.status === 'todo');
+      const required = todos.filter((task) => !task.optional);
+      const optional = todos.filter((task) => task.optional);
+      const todoSlots = stage.tasks.flatMap((task, index) => (task.status === 'todo' ? [index] : []));
+      [...required, ...optional].forEach((task, index) => {
+        stage.tasks[todoSlots[index]] = task;
+      });
+    });
+    detail += ' 未完成任务按必做优先重新排入后续周，每周投入不变。';
   }
   if (input.blockers.trim()) detail += ` 主要困难：${input.blockers.trim().slice(0, 80)}。`;
   if (input.win.trim()) detail += ` 有效做法：${input.win.trim().slice(0, 80)}。`;

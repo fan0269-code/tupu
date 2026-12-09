@@ -15,7 +15,11 @@ const html = readFileSync(file, 'utf-8');
 const next = html
   .replaceAll('https://tupu.local/', home)
   .replaceAll('https://tupu.local', origin)
-  .replaceAll('site.webmanifest', 'manifest.webmanifest');
+  .replaceAll('site.webmanifest', 'manifest.webmanifest')
+  .replace(
+    /(<section class="crawl-intro"[\s\S]*?<\/section>)/,
+    (section) => section.replace(/href="(?!https?:|\/|#)([^"]+)"/g, `href="${base}$1"`),
+  );
 if (next.includes('tupu.local')) {
   throw new Error('dist/index.html 仍包含 tupu.local');
 }

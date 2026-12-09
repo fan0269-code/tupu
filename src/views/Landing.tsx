@@ -58,7 +58,7 @@ export function Landing() {
               <span className="route-accent">走成一条路。</span>
             </h1>
             <p className="hero-lede">
-              说出你想成为的样子。途谱会读懂你的<strong>意图、领域、起点和结果</strong>，把它拆成一条从入门到精通、可执行也可调整的路线。
+              说出你想做成的事。途谱会读懂你的<strong>意图、领域、起点和结果</strong>，把它拆成一条可执行、可调整的路线，终点是可验证的作品或阶段目标。
               <span className="inline-mono">每周投入几小时，就从哪里开始。</span>
             </p>
             <form
@@ -156,7 +156,7 @@ export function Landing() {
                 <span className="specimen-badge"><span className="dot" />路线进行中</span>
               </div>
               <h2>从零到独立开发</h2>
-              <p className="specimen-sub">Python · 每周 5 小时 · 18 周 · 以可展示项目验收</p>
+              <p className="specimen-sub">Python · 每周 5 小时 · 示意 18 周 · 以可展示项目验收</p>
               <div className="specimen-progress">
                 <span className="specimen-track"><span /></span>
                 <span className="specimen-percent">42%</span>
@@ -168,7 +168,7 @@ export function Landing() {
                   ['02', '补齐核心工具箱', 'W05–W08', 'done'],
                   ['03', '完成第一个真实项目', 'W09–W13', 'current'],
                   ['04', '工程化与 AI 协作', 'W14–W16', 'upcoming'],
-                  ['05', '精通与作品证明', 'W17–W18', 'upcoming'],
+                  ['05', '作品与阶段核对', 'W17–W18', 'upcoming'],
                 ].map(([num, title, weeks, state]) => (
                   <div className={`mini-stage ${state}`} key={num}>
                     <span className="mini-node">{state === 'done' ? '✓' : num}</span>
@@ -189,7 +189,7 @@ export function Landing() {
         <section className="method-strip" aria-label="工作方式">
           {[
             ['01', '读懂意图', '从一句话里提取领域、基础、目标与限制，信息不足时先问清楚。'],
-            ['02', '生成路线', '按“起步—核心—实战—进阶—精通”组织阶段，每个阶段都有可验证的过关标准。'],
+            ['02', '生成路线', '按“起步—核心—实战—进阶—作品核对”组织阶段，每个阶段都有可验证的过关标准。'],
             ['03', '执行跟踪', '勾选任务，看到真实投入、当前阶段与下一项动作，计划随进度推进。'],
             ['04', '反馈重排', '太快、太难或时间变少，都可以重算周期和任务，不必推倒重来。'],
           ].map(([num, title, text]) => (

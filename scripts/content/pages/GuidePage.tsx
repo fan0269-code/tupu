@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { marked } from 'marked';
 import { DOMAIN_CONTENT } from '../../../content/domains';
 import { DOMAINS } from '../../../src/domain/catalog';
-import { BRAND } from '../../../content/site.config';
+import { EDITOR_NAME } from '../../../content/site.config';
 import { appUrl, href } from '../seo/meta';
 import { articleJsonLd, breadcrumbJsonLd, siteJsonLd } from '../seo/jsonld';
 import { GUIDES } from './guides';
@@ -38,7 +38,10 @@ export function parseGuide(slug: string): {
       meta[key] = value;
     }
   });
-  const html = marked.parse(body) as string;
+  const html = (marked.parse(body) as string).replace(
+    /href="(?!https?:|#|mailto:)([^"]+)"/g,
+    (_match, path: string) => `href="${href(path)}"`,
+  );
   return {
     meta: {
       title: String(meta.title),
@@ -66,7 +69,7 @@ export function GuidePage({ slug }: { slug: string }) {
           <div className="article-meta">
             <span>{meta.date}</span>
             <span>·</span>
-            <span>{BRAND.name}</span>
+            <span>{EDITOR_NAME}</span>
           </div>
         </article>
         <div className="section article-body" dangerouslySetInnerHTML={{ __html: html }} />

@@ -3,6 +3,21 @@ import react from '@vitejs/plugin-react';
 import { viteSingleFile } from 'vite-plugin-singlefile';
 import { VitePWA } from 'vite-plugin-pwa';
 
+/**
+ * navigateFallback 会把未命中的导航换成应用壳。内容站是真实静态页，
+ * 站点根（/routes/）和 SITE_BASE 子路径（/tupu/routes/）都要排除。
+ * 不含前导 ^，这样 /tupu/routes/ 与 /routes/ 都会命中。
+ */
+function contentNavigateDenylist(): RegExp[] {
+  const sections = 'routes|guides|templates|faq|about|privacy|contact';
+  return [
+    new RegExp(`/(${sections})/`),
+    /sitemap\.xml$/,
+    /robots\.txt$/,
+    /llms(-full)?\.txt$/,
+  ];
+}
+
 export default defineConfig(({ mode }) => ({
   base: process.env.SITE_BASE || '/',
   plugins: [
@@ -17,7 +32,7 @@ export default defineConfig(({ mode }) => ({
             manifest: {
               name: '途谱·学习路线',
               short_name: '途谱',
-              description: '输入一句想法，得到一份从入门到精通、每天知道下一步、可以随反馈调整的个人学习路线。',
+              description: '输入一句想法，得到一条以可验证作品收尾、每天知道下一步、可以随反馈调整的个人学习路线。',
               start_url: './',
               scope: './',
               display: 'standalone',
@@ -31,10 +46,10 @@ export default defineConfig(({ mode }) => ({
               ],
             },
             workbox: {
-              // 应用是单页 + hash 路由，所有导航都落在 index.html
+              // 应用是单页 + hash 路由，壳内导航落在 index.html
               navigateFallback: 'index.html',
-              // 内容站页面（routes/guides/...）是真实静态文件，直接按网络优先
-              navigateFallbackDenylist: [/^\/(routes|guides|templates|faq|about)\//, /sitemap\.xml$/, /robots\.txt$/, /llms(-full)?\.txt$/],
+              // 内容站页面是真实静态文件。排除规则同时覆盖站点根与 SITE_BASE 子路径。
+              navigateFallbackDenylist: contentNavigateDenylist(),
               globPatterns: ['**/*.{js,css,html,svg,png}'],
             },
           }),

@@ -47,7 +47,7 @@ function fromDomains(): TemplateItem[] {
       domainKey: content.key,
       domainLabel: DOMAIN_LABELS[content.key] || content.key,
       weekly: WEEKLY_GUESS[content.key] || 5,
-      durationHint: '按周排期',
+      durationHint: '周数示意，允许偏差',
     })),
   );
 }
@@ -59,7 +59,7 @@ const EXTRA: TemplateItem[] = [
     domainKey: 'language',
     domainLabel: '语言学习',
     weekly: 10,
-    durationHint: '约 12 周',
+    durationHint: '示意约 12 周，允许偏差',
   },
   {
     label: '转行产品经理',
@@ -67,7 +67,7 @@ const EXTRA: TemplateItem[] = [
     domainKey: 'product',
     domainLabel: '产品与商业',
     weekly: 8,
-    durationHint: '约 12-14 周',
+    durationHint: '示意约 12-14 周，允许偏差',
   },
   {
     label: '公众号写作副业',
@@ -75,7 +75,7 @@ const EXTRA: TemplateItem[] = [
     domainKey: 'writing',
     domainLabel: '内容写作',
     weekly: 5,
-    durationHint: '约 24 周',
+    durationHint: '示意约 24 周，允许偏差',
   },
   {
     label: '吉他弹唱一首歌',
@@ -83,7 +83,7 @@ const EXTRA: TemplateItem[] = [
     domainKey: 'music',
     domainLabel: '音乐与乐器',
     weekly: 3,
-    durationHint: '约 10 周',
+    durationHint: '示意约 10 周，允许偏差',
   },
   {
     label: '减脂 10 斤',
@@ -91,7 +91,7 @@ const EXTRA: TemplateItem[] = [
     domainKey: 'fitness',
     domainLabel: '健身与体能',
     weekly: 3,
-    durationHint: '约 16 周',
+    durationHint: '示意约 16 周，允许偏差',
   },
   {
     label: '告别月光',
@@ -99,7 +99,7 @@ const EXTRA: TemplateItem[] = [
     domainKey: 'finance',
     domainLabel: '个人理财',
     weekly: 3,
-    durationHint: '约 12 周',
+    durationHint: '示意约 12 周，允许偏差',
   },
   {
     label: '摄影接单副业',
@@ -107,7 +107,7 @@ const EXTRA: TemplateItem[] = [
     domainKey: 'photo',
     domainLabel: '摄影与影像',
     weekly: 5,
-    durationHint: '约 20 周',
+    durationHint: '示意约 20 周，允许偏差',
   },
   {
     label: 'UI 作品集求职',
@@ -115,7 +115,7 @@ const EXTRA: TemplateItem[] = [
     domainKey: 'design',
     domainLabel: '设计与视觉',
     weekly: 8,
-    durationHint: '约 14 周',
+    durationHint: '示意约 14 周，允许偏差',
   },
 ];
 

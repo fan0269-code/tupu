@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { useStore, type Tab } from '../state/store';
+import { useStore, type DialogState, type Tab } from '../state/store';
 import { planMetrics } from '../domain/plan';
 import { Topbar } from '../components/Topbar';
 import { Icon, type IconName } from '../components/Icon';
@@ -168,18 +168,19 @@ export function AppShell() {
       </nav>
       {moreOpen ? (
         <div className="mobile-more" role="menu">
-          {[
+          {([
             ['修改目标', 'goal'],
             ['反馈重排', 'feedback'],
             ['导出 / 导入', 'export'],
             ['AI 设置', 'ai-settings'],
-          ].map(([label, type]) => (
+            ['重新构想', 'confirm-new'],
+          ] as const satisfies ReadonlyArray<readonly [string, Exclude<DialogState, null>['type']]>).map(([label, type]) => (
             <button
               key={type}
               type="button"
               onClick={() => {
                 setMoreOpen(false);
-                openDialog({ type } as never);
+                openDialog({ type });
               }}
             >
               {label}

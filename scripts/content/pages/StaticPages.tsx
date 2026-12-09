@@ -1,7 +1,7 @@
 import { DOMAIN_CONTENT } from '../../../content/domains';
 import { TEMPLATES } from '../../../content/templates';
 import { DOMAINS } from '../../../src/domain/catalog';
-import { SITE_FAQ } from '../../../content/site.config';
+import { BRAND, CONTACT_EMAIL, EDITOR_NAME, PRIVACY_UPDATED, SITE_FAQ } from '../../../content/site.config';
 import { appUrl, href } from '../seo/meta';
 import { breadcrumbJsonLd, faqJsonLd, itemListJsonLd, siteJsonLd } from '../seo/jsonld';
 import { DEEP_DOMAIN_KEYS, type PageEntry } from './registry';
@@ -15,7 +15,7 @@ export function RoutesIndexPage() {
       <div className="wrap">
         <section className="page-hero">
           <p className="eyebrow">ROUTE LIBRARY</p>
-          <h1 className="page-title">学习路线库：10 个领域，从入门到精通</h1>
+          <h1 className="page-title">学习路线库：10 个领域，收到可验证作品</h1>
           <p className="page-lede">
             每个领域一条完整路线：5 个阶段、可验证的验收标准、按你的每周时间排期。
             点击任意领域查看路线详情，或直接生成你自己的版本。
@@ -76,8 +76,8 @@ export function TemplatesPage() {
           <p className="eyebrow">TEMPLATES</p>
           <h1 className="page-title">路线模板库：一句话生成你的学习路线</h1>
           <p className="page-lede">
-            这些是真实用户常输入的想法。点击任意模板，立即生成一条完整路线——
-            阶段、任务、验收标准、按周排期，全都有。
+            这些是编者写的示例句子，不是真实用户原话。点击任意模板，生成一条完整路线——
+            阶段、任务、验收标准、按周排期都有。卡片上的周数是示意，允许偏差。
           </p>
         </section>
         <div className="tpl-grid">
@@ -204,11 +204,24 @@ export function AboutPage() {
             它只返回<strong>待确认的修改预览</strong>——逐字段、逐操作确认后才会应用，
             永远不会在你不知情时改写你的路线。校验失败或网络异常时，自动回到规则结果。
           </p>
+          <h2 style={{ fontSize: 22, margin: '36px 0 12px' }}>谁在运营</h2>
+          <p>
+            途谱由{BRAND.operator}运营，是一个个人项目，不是培训机构，也没有课程销售。
+            站点上的方法论文章以「{EDITOR_NAME}」署名，这是本站的编辑署名，不是另一家机构。
+          </p>
+          <p>
+            这个工具做的事：把一句学习想法拆成可以按周执行的路线，并让你在自己的浏览器里跟踪。
+            它不做的事：不开课、不发证、不托管你的学习数据、不代替你完成练习。
+          </p>
+          <p>
+            问询地址目前是占位 <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>，还不能收信，上线前再换成愿意公开的联系方式。
+            数据如何保存，见<a href={href('privacy/')}>隐私政策</a>。
+          </p>
           <h2 style={{ fontSize: 22, margin: '36px 0 12px' }}>技术说明</h2>
           <p>
             纯前端单页应用（React + TypeScript），无后端、无数据库、无追踪脚本。
-            数据保存在浏览器 localStorage，支持导出 JSON 备份。单文件版
-            <code style={{ fontSize: '0.9em' }}>tupu-single.html</code> 可离线使用。
+            学习进度保存在浏览器 IndexedDB，localStorage 只留一份启动快照，支持导出 JSON 备份。
+            单文件版 <code style={{ fontSize: '0.9em' }}>tupu-single.html</code> 可离线使用。
           </p>
         </div>
         <div className="cta-band">
@@ -223,6 +236,103 @@ export function AboutPage() {
       </div>
     </>
   );
+}
+
+/** /privacy/ 与 /contact/：审核所需的身份页，必须预渲染。 */
+export function PrivacyPage() {
+  return (
+    <>
+      <Crumbs items={[{ name: '隐私政策' }]} />
+      <div className="wrap">
+        <section className="page-hero">
+          <p className="eyebrow">PRIVACY</p>
+          <h1 className="page-title">隐私政策</h1>
+          <p className="page-lede">更新日期：{PRIVACY_UPDATED}。这份说明按途谱现在的真实行为写，不包含尚未上线的统计或广告。</p>
+        </section>
+        <div className="prose" style={{ maxWidth: '46em' }}>
+          <h2>谁在运营</h2>
+          <p>
+            途谱·学习路线由{BRAND.operator}运营。站点地址会随部署变化，当前公开地址见浏览器地址栏。
+            问询邮箱一栏目前是占位地址 <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>，还不能收信，也不是真实联系方式。上线前会换成你愿意公开的转发地址。它不是账号系统，也不是用户数据库。
+          </p>
+          <h2>我们不运营账号</h2>
+          <p>
+            途谱没有注册、没有登录、没有自有后端。学习进度写在你的浏览器里：IndexedDB 是主存储，localStorage 只保留一份启动快照。
+            我们看不到这些数据。你导出的 JSON 备份不含 API key、接口地址或缓存。换浏览器或清除站点数据前，请先自己导出。
+          </p>
+          <h2>可选的 AI 调用</h2>
+          <p>
+            不配置 AI 时，规则引擎在本地完成判读、生成和重排，不会为这个功能向外发送内容。
+            只有你自己填写端点并主动调用时，请求才会发到那个 OpenAI 兼容接口。判读请求发送原始想法、规则判读和领域列表；优化路线还会发送阶段和任务的标题、时长、状态、验收标准。笔记和复盘正文不会发送。
+            密钥只出现在发往该端点的 Authorization 头里，不进请求正文。API key 默认只存 sessionStorage，关闭标签页就消失；勾选「记住」后明文写入 localStorage。
+          </p>
+          <h2>字体</h2>
+          <p>
+            页面可能向 Google Fonts 请求字体文件。离线或被拦截时，界面回退到系统字体，功能不受影响。
+            除此之外，途谱自己的服务器不收集访问日志，因为站点是静态文件，没有途谱自己的应用服务器。
+          </p>
+          <h2>广告与 Cookie</h2>
+          <p>
+            目前没有广告，也没有分析用的 Cookie。如果日后放置 Google AdSense，Google 及合作伙伴可能使用 Cookie 来投放和衡量广告。
+            届时以 Google 的说明为准：<a href="https://policies.google.com/technologies/ads">policies.google.com/technologies/ads</a>。
+            在广告实际上线之前，本站不会加载广告脚本。
+          </p>
+          <h2>你如何删除数据</h2>
+          <p>
+            清除这个网站的站点数据，就会同时删除 IndexedDB 和 localStorage 里的进度。途谱没有云端副本可以再删一次。
+            导出到你自己电脑上的 JSON，由你自行保管和删除。
+          </p>
+          <p>
+            政策有实质变更时，会更新本页顶部的日期。问题写到 <a href={href('contact/')}>联系页</a>。
+          </p>
+        </div>
+      </div>
+    </>
+  );
+}
+
+export function privacyJsonLd(): Record<string, unknown>[] {
+  return [
+    ...siteJsonLd(),
+    breadcrumbJsonLd([
+      { name: '途谱', path: '/' },
+      { name: '隐私政策', path: 'privacy/' },
+    ]),
+  ];
+}
+
+export function ContactPage() {
+  return (
+    <>
+      <Crumbs items={[{ name: '联系' }]} />
+      <div className="wrap">
+        <section className="page-hero">
+          <p className="eyebrow">CONTACT</p>
+          <h1 className="page-title">联系途谱</h1>
+          <p className="page-lede">写信即可。没有账号，来信也不会同步你的学习进度。</p>
+        </section>
+        <div className="prose" style={{ maxWidth: '46em' }}>
+          <p>
+            问询邮箱：<a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>（占位地址，目前不能收信）
+          </p>
+          <p>
+            这不是已经开通的邮箱，也不绑定途谱账号。上线前再换成愿意公开的联系方式。产品没有用户系统，我们也读不到你浏览器里的路线和进度。
+            产品怎么用，先看<a href={href('faq/')}>常见问题</a>；数据怎么存，看<a href={href('privacy/')}>隐私政策</a>。
+          </p>
+        </div>
+      </div>
+    </>
+  );
+}
+
+export function contactJsonLd(): Record<string, unknown>[] {
+  return [
+    ...siteJsonLd(),
+    breadcrumbJsonLd([
+      { name: '途谱', path: '/' },
+      { name: '联系', path: 'contact/' },
+    ]),
+  ];
 }
 
 export function aboutJsonLd(): Record<string, unknown>[] {

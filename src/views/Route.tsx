@@ -40,7 +40,7 @@ export function Route() {
       <header className="view-head">
         <div>
           <p className="eyebrow">ROUTE / 五阶段路线</p>
-          <h1>从起点到精通。</h1>
+          <h1>从起点到可核对的作品。</h1>
           <p className="view-lede">
             {plan.stages.length} 个阶段 · {plan.totalWeeks} 周 · {plan.taskCount} 个可验证任务。
             当前{current ? `在第 ${current.index} 阶段「${current.title}」` : '路线已完成'}，{status.label}。

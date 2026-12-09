@@ -7,10 +7,14 @@ import { DomainPage, domainJsonLd } from './pages/DomainPage';
 import {
   AboutPage,
   aboutJsonLd,
+  ContactPage,
+  contactJsonLd,
   FaqPage,
   faqJsonLdForPage,
   NotFoundPage,
   notFoundJsonLd,
+  PrivacyPage,
+  privacyJsonLd,
   RoutesIndexPage,
   routesIndexJsonLd,
   TemplatesPage,
@@ -72,6 +76,14 @@ function renderEntry(entry: PageEntry): void {
       body = AboutPage();
       graph = aboutJsonLd();
       break;
+    case 'privacy':
+      body = PrivacyPage();
+      graph = privacyJsonLd();
+      break;
+    case 'contact':
+      body = ContactPage();
+      graph = contactJsonLd();
+      break;
     default:
       return;
   }
@@ -100,7 +112,13 @@ write('llms-full.txt', llmsFullTxt(loadGuides()));
 write(
   '404.html',
   renderPage(
-    { title: '页面不存在', description: '这条路不在地图上。回到首页，从一句想法重新开始。', path: '404.html', ogType: 'website' },
+    {
+      title: '页面不存在',
+      description: '这条路不在地图上。回到首页，从一句想法重新开始。',
+      path: '404.html',
+      ogType: 'website',
+      noindex: true,
+    },
     notFoundJsonLd(),
     NotFoundPage(),
   ),

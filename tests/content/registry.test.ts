@@ -41,7 +41,7 @@ describe('content registry', () => {
 
   it('索引、FAQ、about、templates 页存在', () => {
     const types = new Set(REGISTRY.map((entry) => entry.type));
-    ['routes-index', 'guides-index', 'templates', 'faq', 'about'].forEach((type) => {
+    ['routes-index', 'guides-index', 'templates', 'faq', 'about', 'privacy', 'contact'].forEach((type) => {
       expect(types.has(type as never)).toBe(true);
     });
   });

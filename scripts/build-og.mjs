@@ -21,7 +21,7 @@ const CHROME_CANDIDATES = [
 
 const SHOTS = [
   { file: 'home.png', title: '输入一句想法，走成一条路', sub: '5 个阶段 · 按周排期 · 可随反馈调整', eyebrow: 'LEARNING ROUTE' },
-  { file: 'route.png', title: '从入门到精通的学习路线', sub: '10 个领域 · 可验证的验收标准', eyebrow: 'ROUTE LIBRARY' },
+  { file: 'route.png', title: '以可验证作品收尾的学习路线', sub: '10 个领域 · 可核对的验收标准', eyebrow: 'ROUTE LIBRARY' },
   { file: 'guide.png', title: '自学方法论指南', sub: '路线怎么做 · 怎么坚持 · 怎么验收', eyebrow: 'GUIDES' },
 ];
 

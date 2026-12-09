@@ -44,6 +44,8 @@ export function SiteFooter() {
             <ul>
               <li><a href={href('faq/')}>常见问题</a></li>
               <li><a href={href('about/')}>关于途谱</a></li>
+              <li><a href={href('privacy/')}>隐私政策</a></li>
+              <li><a href={href('contact/')}>联系</a></li>
             </ul>
           </div>
           <div>

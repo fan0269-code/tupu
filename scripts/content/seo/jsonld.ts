@@ -1,4 +1,4 @@
-import { BRAND, type FaqItem } from '../../../content/site.config';
+import { BRAND, CONTACT_EMAIL, EDITOR_NAME, type FaqItem } from '../../../content/site.config';
 import { absoluteUrl, href } from './meta';
 
 type JsonLd = Record<string, unknown>;
@@ -110,9 +110,10 @@ export function articleJsonLd(input: {
     inLanguage: 'zh-CN',
     datePublished: input.datePublished,
     author: {
-      '@type': 'Organization',
-      name: BRAND.name,
-      url: absoluteUrl('/'),
+      '@type': 'Person',
+      name: EDITOR_NAME,
+      url: absoluteUrl('about/'),
+      email: CONTACT_EMAIL,
     },
     mainEntityOfPage: absoluteUrl(input.path),
     image: absoluteUrl(BRAND.ogImage.guide),

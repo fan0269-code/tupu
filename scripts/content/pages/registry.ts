@@ -9,7 +9,19 @@ import { DOMAINS, DOMAIN_ORDER } from '../../../src/domain/catalog';
 import type { DomainPack } from '../../../src/domain/catalog/types';
 import { GUIDES } from './guides';
 
-export type PageType = 'home' | 'routes-index' | 'domain' | 'subdomain' | 'guides-index' | 'guide' | 'templates' | 'faq' | 'about' | 'notfound';
+export type PageType =
+  | 'home'
+  | 'routes-index'
+  | 'domain'
+  | 'subdomain'
+  | 'guides-index'
+  | 'guide'
+  | 'templates'
+  | 'faq'
+  | 'about'
+  | 'privacy'
+  | 'contact'
+  | 'notfound';
 
 export type PageEntry = {
   type: PageType;
@@ -38,7 +50,7 @@ export function buildRegistry(): PageEntry[] {
     {
       type: 'routes-index',
       path: 'routes/',
-      title: '学习路线库：10 个领域，从入门到精通',
+      title: '学习路线库：10 个领域，收到可验证作品',
       description:
         '途谱学习路线库：编程、数据分析、设计、语言、写作、产品、摄影、健身、音乐、理财 10 个领域的完整自学路线，每个领域 5 个阶段、可验证的验收标准，按你的每周时间排期。',
       priority: 0.9,
@@ -76,8 +88,26 @@ export function buildRegistry(): PageEntry[] {
       path: 'about/',
       title: '关于途谱',
       description:
-        '途谱·学习路线的产品理念：为什么路线比课程重要、为什么不做账号和云同步、数据只存在你浏览器里的设计决策。',
+        '途谱由谁运营、做什么与不做什么：路线工具而非课程平台，学习数据只存在你的浏览器，不托管账号。',
       priority: 0.5,
+      group: '其他',
+    },
+    {
+      type: 'privacy',
+      path: 'privacy/',
+      title: '隐私政策',
+      description:
+        '途谱的隐私政策：无账号无后端，学习数据只存在浏览器；可选 AI 会发送哪些字段；联系邮箱与日后广告 Cookie 的说明。',
+      priority: 0.4,
+      group: '其他',
+    },
+    {
+      type: 'contact',
+      path: 'contact/',
+      title: '联系途谱',
+      description:
+        '联系途谱：页面上的 hello@tupu.local 是占位地址，目前不能收信。无账号系统，上线前再换成愿意公开的联系方式。',
+      priority: 0.4,
       group: '其他',
     },
   ];

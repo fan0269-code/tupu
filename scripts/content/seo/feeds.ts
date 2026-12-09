@@ -67,7 +67,9 @@ export function llmsTxt(): string {
     '## 其他',
     '',
     `- [常见问题](${absoluteUrl('faq/')})：产品用法、数据与隐私、AI 功能`,
-    `- [关于途谱](${absoluteUrl('about/')})：产品理念与设计决策`,
+    `- [关于途谱](${absoluteUrl('about/')})：谁在运营、做什么与不做什么`,
+    `- [隐私政策](${absoluteUrl('privacy/')})：数据存在浏览器、可选 AI 发送的字段、联系方式`,
+    `- [联系](${absoluteUrl('contact/')})：页面上的 hello@tupu.local 是占位地址，目前不能收信`,
     '',
   ];
   return lines.join('\n');

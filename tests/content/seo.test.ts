@@ -35,6 +35,13 @@ describe('seo feeds', () => {
     });
   });
 
+  it('sitemap 含隐私政策与联系页', () => {
+    const xml = sitemapXml(REGISTRY);
+    expect(xml).toContain('/privacy/');
+    expect(xml).toContain('/contact/');
+    expect(REGISTRY.filter((entry) => entry.type === 'guide').length).toBeGreaterThanOrEqual(15);
+  });
+
   it('href/absoluteUrl 拼接正确', () => {
     expect(href('routes/code/')).toBe('/routes/code/');
     expect(absoluteUrl('routes/code/')).toMatch(/^https?:\/\/.*\/routes\/code\/$/);

@@ -10,7 +10,7 @@ const ADJUSTMENTS = [
   { value: 'less', label: '下周减量', hint: '把每周投入降到 75%，先保住连续性' },
   { value: 'keep', label: '保持节奏', hint: '任务量与投入不变，继续推进' },
   { value: 'more', label: '下周加量', hint: '每周增加 1 小时，适合进度超前' },
-  { value: 'rebalance', label: '重新分配', hint: '总量不变，按优先级重排剩余任务' },
+  { value: 'rebalance', label: '重新分配', hint: '总量不变，必做的未完成任务排在可选题前面，再重排后续周' },
   { value: 'goal', label: '调整目标', hint: '结果或水平变了，重算整条路线' },
 ] as const;
 

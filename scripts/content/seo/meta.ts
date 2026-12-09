@@ -29,19 +29,22 @@ export type PageMeta = {
   path: string;
   ogType: 'website' | 'article';
   ogImage?: string;
+  /** 仅 404：输出 noindex，且不写指向自身的 canonical / og:url。 */
+  noindex?: boolean;
 };
 
 /** 渲染 <head> 内 meta 标签（不含 JSON-LD） */
 export function renderMeta(meta: PageMeta): string {
   const title = `${meta.title} | ${BRAND.name}`;
-  const canonical = absoluteUrl(meta.path);
+  const canonical = meta.noindex ? '' : absoluteUrl(meta.path);
   const ogImage = absoluteUrl(meta.ogImage || BRAND.ogImage.route);
   return [
     `<meta charset="utf-8" />`,
     `<meta name="viewport" content="width=device-width, initial-scale=1" />`,
     `<title>${escapeHtml(title)}</title>`,
     `<meta name="description" content="${escapeHtml(meta.description)}" />`,
-    `<link rel="canonical" href="${escapeHtml(canonical)}" />`,
+    ...(meta.noindex ? [`<meta name="robots" content="noindex, follow" />`] : []),
+    ...(canonical ? [`<link rel="canonical" href="${escapeHtml(canonical)}" />`] : []),
     `<meta name="theme-color" content="${BRAND.themeColor}" />`,
     `<link rel="icon" href="${escapeHtml(href('favicon.svg'))}" type="image/svg+xml" />`,
     `<link rel="icon" href="${escapeHtml(href('favicon-32.png'))}" sizes="32x32" type="image/png" />`,
@@ -50,7 +53,7 @@ export function renderMeta(meta: PageMeta): string {
     `<meta property="og:type" content="${meta.ogType}" />`,
     `<meta property="og:title" content="${escapeHtml(title)}" />`,
     `<meta property="og:description" content="${escapeHtml(meta.description)}" />`,
-    `<meta property="og:url" content="${escapeHtml(canonical)}" />`,
+    ...(canonical ? [`<meta property="og:url" content="${escapeHtml(canonical)}" />`] : []),
     `<meta property="og:image" content="${escapeHtml(ogImage)}" />`,
     `<meta property="og:locale" content="zh_CN" />`,
     `<meta property="og:site_name" content="${escapeHtml(BRAND.name)}" />`,

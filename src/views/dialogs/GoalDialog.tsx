@@ -25,7 +25,7 @@ export function GoalDialog() {
       onClose={closeDialog}
       foot={(
         <>
-          <span className="foot-note">已完成的任务会按任务身份保留；未完成部分按新目标重排。</span>
+          <span className="foot-note">已完成和跳过的任务按任务身份保留；手写任务留在原阶段；未完成部分按新目标重排，笔记和投入时间跟着走。</span>
           <button className="btn btn-ghost" type="button" onClick={closeDialog}>取消</button>
           <button
             className="btn btn-primary"
@@ -37,7 +37,7 @@ export function GoalDialog() {
         </>
       )}
     >
-      <p className="modal-lede">只改真正变化的部分。路线会重新生成任务与周期，但已完成的记录、笔记和投入时间不会丢。</p>
+      <p className="modal-lede">只改真正变化的部分。路线会重新生成任务与周期，但已完成的记录、跳过的任务、手写任务，以及未完成任务上的笔记和投入时间都会留下。</p>
       <label className="field-label" htmlFor="goalOutcome">期望结果</label>
       <textarea
         id="goalOutcome"
@@ -84,12 +84,12 @@ export function GoalDialog() {
           />
           <span className="mono">h / 周</span>
         </div>
-        <p className="field-hint">每周投入变化会直接改变阶段周数，但不会抹掉已经完成的任务。</p>
+        <p className="field-hint">每周投入变化会直接改变阶段周数，但不会抹掉已经完成的任务，也不会清掉未完成任务上的笔记和投入时间。</p>
       </div>
 
       <div className="modal-note">
         <strong>保留规则</strong>
-        <span>完成状态、完成时间、实际分钟与笔记按任务身份迁移；新生成的任务从“待完成”开始。</span>
+        <span>完成状态、跳过状态、完成/跳过时间、实际分钟与笔记按任务身份迁移；手写任务留在同名阶段；新生成的任务从“待完成”开始。</span>
       </div>
     </Modal>
   );

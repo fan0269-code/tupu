@@ -8,7 +8,7 @@ const OPTIONS: { kind: FeedbackKind; label: string; hint: string; needsTask?: bo
   { kind: 'pace_fast', label: '节奏太快', hint: '每周投入减 1 小时，剩余任务重新排。' },
   { kind: 'less_time', label: '时间变少', hint: '周投入到约 65%，周期拉长但任务不丢。' },
   { kind: 'more_time', label: '时间变多', hint: '每周加 2 小时，缩短总周期。' },
-  { kind: 'too_hard', label: '内容太难', hint: '拆开当前最大的任务，或加一个补强任务。' },
+  { kind: 'too_hard', label: '内容太难', hint: '拆开当前最大的任务。拆不开时不追加任务。' },
   { kind: 'too_easy', label: '想更挑战', hint: '在当前阶段加入一个可选挑战任务。' },
   { kind: 'split_task', label: '拆分某个任务', hint: '拆成两步，总时长保持不变。', needsTask: true },
   { kind: 'skip_task', label: '跳过某个任务', hint: '不计入完成度；已完成任务受保护。', needsTask: true },
@@ -100,7 +100,7 @@ export function FeedbackDialog({ initialKind }: { initialKind?: FeedbackKind }) 
 
       <div className="modal-note">
         <strong>不变量</strong>
-        <span>不删除已完成任务；拆分不改变总时长；每周投入夹在 2–40 小时之间；修改后自动重排后续周。</span>
+        <span>不删除已完成任务；拆分不改变总时长；太难拆不开时不追加任务；每周投入夹在 2–40 小时之间；修改后自动重排后续周。</span>
       </div>
     </Modal>
   );
