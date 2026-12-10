@@ -3,6 +3,7 @@ import {
   analyzeIdea,
   applyClarifyAnswers,
   findDomain,
+  intakeQuestions,
   selectClarifyQuestions,
 } from '../../src/domain/analyze';
 
@@ -81,6 +82,9 @@ describe('clarify – 自适应澄清', () => {
     expect(answered.level.value).toBe('some');
     expect(answered.outcome.source).toBe('user');
     expect(selectClarifyQuestions(answered)).toEqual([]);
+    // 生成前的三个确认项仍会返回，但回答已经写入，页面不能再把它们当成未完成项。
+    expect(answered.needsClarify).toBe(false);
+    expect(intakeQuestions(answered).map((item) => item.field)).toEqual(['domain', 'level', 'outcome']);
   });
 
   it('keeps a known domain and does not ask about it', () => {

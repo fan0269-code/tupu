@@ -41,7 +41,8 @@ export function Analysis() {
 
   const confidence = analysis.confidence
     ?? Math.round(((analysis.domain.confidence + analysis.level.confidence + analysis.outcome.confidence + analysis.weeklyHours.confidence) / 4) * 100);
-  const clarify = questions.length > 0;
+  // 三个确认项是生成前的一次确认。路线已经按回答生成后，不能再因为这些问题始终存在而挡住入口。
+  const clarify = !plan && questions.length > 0;
   const outcomeCriteria = analysis.outcome.value.successCriteria;
   const endDate = plan ? formatCN(addDays(parseDate(plan.startDate), Math.max(1, plan.totalWeeks) * 7 - 1), true) : '';
 
